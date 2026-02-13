@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Gift for Raja ❤️</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe3ec, #fff7fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    /* Gift Intro Screen */
+    .intro {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(255, 105, 180, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      box-shadow: 0 20px 55px rgba(255, 0, 80, 0.15);
+      padding: 28px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .intro h1 {
+      font-size: 28px;
+      color: #b1003a;
+    }
+
+    .intro p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #7a2740;
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+
+    .giftIcon {
+      font-size: 64px;
+      margin: 18px 0 8px;
+      animation: pop 1.2s infinite alternate;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .openBtn {
+      margin-top: 18px;
+      width: 100%;
+      border: none;
+      padding: 14px 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+      background: #ff3f7f;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255, 63, 127, 0.25);
+      transition: 0.25s;
+    }
+
+    .openBtn:hover { transform: translateY(-1px); }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255, 105, 180, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      box-shadow: 0 20px 55px rgba(255, 0, 80, 0.15);
+      overflow: hidden;
+      position: relative;
+      display: none;
+    }
+
+    .top {
+      padding: 22px 18px 12px;
+      text-align: center;
+    }
+
+    .top h1 {
+      font-size: 26px;
+      color: #b1003a;
+      letter-spacing: 0.3px;
+    }
+
+    .sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #7a2740;
+      opacity: 0.9;
+    }
+
+    .loveBox {
+      margin: 10px 14px 0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      background: rgba(255, 63, 127, 0.10);
+      border: 1px solid rgba(255, 63, 127, 0.20);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      color: #7a2740;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .msg {
+      padding: 18px 18px 16px;
+      color: #4b0d22;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .msg .title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #9c0032;
+    }
+
+    .footer {
+      padding: 14px 18px 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      padding: 12px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 14px;
+    }
+
+    .btn1 {
+      background: #ff3f7f;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255, 63, 127, 0.25);
+    }
+    .btn1:hover { transform: translateY(-1px); }
+
+    .btn2 {
+      background: rgba(255, 63, 127, 0.12);
+      color: #b1003a;
+      border: 1px solid rgba(255, 63, 127, 0.35);
+    }
+    .btn2:hover { transform: translateY(-1px); }
+
+    .music {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255, 63, 127, 0.25);
+      padding: 10px 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .music button {
+      border: none;
+      background: #ff3f7f;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .music span {
+      font-size: 12px;
+      color: #7a2740;
+      font-weight: 700;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+      100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- INTRO SCREEN -->
+  <div class="intro" id="intro">
+    <h1>For Raja ❤️</h1>
+    <div class="giftIcon">🎁</div>
+    <p>
+      A small Valentine gift from Shreya 💌 <br>
+      Tap below to open your surprise.
+    </p>
+    <button class="openBtn" id="openGift">Open Your Gift 💖</button>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card" id="card">
+    <div class="top">
+      <h1>A Valentine’s Message for Raja ❤️</h1>
+      <div class="sub">From Shreya — across every mile 🌙✨</div>
+    </div>
+
+    <div class="loveBox">
+      💌 For my favourite person — Raja 💖 <br>
+      Even from far away, you are my home.
+    </div>
+
+    <div class="msg">
+      <div class="title">My Dearest Raja,</div>
+
+      Even though we are far from each other, my love for you keeps growing stronger every single day.
+      Sometimes I miss you so much that even the smallest things remind me of you — a song, a place, a random moment, or even the quiet nights when I wish I could just hold your hand and feel your warmth beside me.
+
+      You have become my safest feeling, my favourite person, and the one I want to share everything with — my happiness, my problems, my dreams, my silly jokes, and my silent moments too.
+      I love the way you make me feel cared for, even from far away. I love the way you make me smile, the way you understand me, and the way you stay with me even when distance tries to test us.
+
+      Raja, you are not just a part of my life… you are my comfort, my peace, and my heart.
+      I may not be there physically right now, but my love is always with you — in every message, every prayer, every thought, and every heartbeat.
+
+      One day this distance will end, and when that day comes, I want to create a thousand more memories with you — the kind we’ll laugh about forever.
+      Until then, please remember this: no matter how far you are, you will always be my home.
+
+      <br><br>
+      Distance can’t stop us, because what we share is worth every mile.
+      <br><br>
+
+      <b>I love you more than words can ever explain…</b> ❤️  
+      <br><br>
+
+      Always yours,  
+      <b>Shreya</b> 💌
+    </div>
+
+    <div class="footer">
+      <button class="btn btn1" onclick="alert('Raja ❤️ Shreya — Forever!')">Tap for Love 💖</button>
+      <button class="btn btn2" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Read Again 🔁</button>
+    </div>
+
+    <div class="music">
+      <button id="musicBtn">🔊</button>
+      <span id="musicText">Tap once for music</span>
+    </div>
+  </div>
+
+  <!-- Romantic music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c2a5c2b7a.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // hearts animation
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 18) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 350);
+
+    // gift open
+    const intro = document.getElementById("intro");
+    const card = document.getElementById("card");
+    const openGift = document.getElementById("openGift");
+
+    openGift.addEventListener("click", () => {
+      intro.style.display = "none";
+      card.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // music
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    const text = document.getElementById("musicText");
+
+    let isPlaying = false;
+
+    btn.addEventListener("click", () => {
+      if (!isPlaying) {
+        music.play();
+        isPlaying = true;
+        btn.innerHTML = "🔊";
+        text.innerHTML = "Music: ON";
+      } else {
+        music.pause();
+        isPlaying = false;
+        btn.innerHTML = "🔇";
+        text.innerHTML = "Music: OFF";
+      }
+    });
+  </script>
+
+</body>
+</html>
